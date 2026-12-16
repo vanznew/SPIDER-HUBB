@@ -1,0 +1,2036 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SPIDER HUB | VANZZ NEW ERA</title>
+    <meta name="theme-color" content="#E62429">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" id="pwa-manifest">
+
+    <!-- Google Fonts: Bangers, Chakra Petch & Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Client-Side Functional Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        :root {
+            --spider-red: #E62429;
+            --dark-black: #101010;
+            --web-white: #F5F5F5;
+            --spider-blue: #1464C5;
+            --yellow-accent: #FFD52A;
+
+            --bg-main: var(--web-white);
+            --bg-card: #FFFFFF;
+            --text-main: var(--dark-black);
+            --border-color: var(--dark-black);
+            --shadow-color: var(--dark-black);
+            --grid-line: rgba(16, 16, 16, 0.08);
+
+            --border-thick: 4px solid var(--border-color);
+            --border-med: 3px solid var(--border-color);
+            --shadow-hard: 5px 5px 0px var(--shadow-color);
+            --shadow-hard-sm: 3px 3px 0px var(--shadow-color);
+        }
+
+        body.dark-mode {
+            --bg-main: #18181B;
+            --bg-card: #222226;
+            --text-main: #F5F5F5;
+            --border-color: #000000;
+            --shadow-color: #000000;
+            --grid-line: rgba(255, 255, 255, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            border-radius: 2px;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            padding-bottom: 85px;
+            background-image:
+                radial-gradient(var(--grid-line) 2px, transparent 2px),
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 24px 24px, 48px 48px, 48px 48px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        h1, h2, h3, .comic-font {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .mono-font {
+            font-family: 'Space Mono', monospace;
+        }
+
+        .brutal-box {
+            background: var(--bg-card);
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            position: relative;
+        }
+
+        .brutal-btn {
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: var(--border-med);
+            box-shadow: var(--shadow-hard-sm);
+            padding: 10px 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+            user-select: none;
+            color: var(--dark-black);
+            background: var(--yellow-accent);
+        }
+
+        .brutal-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px var(--shadow-color);
+        }
+
+        .brutal-btn:active {
+            transform: translate(3px, 3px) !important;
+            box-shadow: 0px 0px 0px var(--shadow-color) !important;
+        }
+
+        .brutal-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-red { background: var(--spider-red); color: #FFFFFF; }
+        .btn-blue { background: var(--spider-blue); color: #FFFFFF; }
+        .btn-yellow { background: var(--yellow-accent); color: var(--dark-black); }
+        .btn-white { background: #FFFFFF; color: var(--dark-black); }
+        .btn-black { background: var(--dark-black); color: #FFFFFF; }
+
+        .brutal-input, .brutal-select, .brutal-textarea {
+            width: 100%;
+            padding: 12px;
+            font-family: 'Space Mono', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            background: #FFFFFF;
+            color: var(--dark-black);
+            border: var(--border-med);
+            box-shadow: var(--shadow-hard-sm);
+            outline: none;
+        }
+
+        .brutal-input:focus, .brutal-select:focus, .brutal-textarea:focus {
+            background: #FFFDF0;
+            border-color: var(--spider-red);
+        }
+
+        @keyframes comicPop {
+            0% { transform: scale(0.85); opacity: 0; }
+            60% { transform: scale(1.04); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .pop-in {
+            animation: comicPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--spider-red),
+                var(--spider-red) 20px,
+                #C81D22 20px,
+                #C81D22 40px
+            );
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 8px solid var(--dark-black);
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        #splash-screen.hidden {
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        .web-bg-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.22;
+            pointer-events: none;
+        }
+
+        @keyframes pulseSpider {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.06) rotate(-2deg); }
+        }
+
+        .splash-card {
+            background: var(--dark-black);
+            color: var(--web-white);
+            border: 5px solid #FFFFFF;
+            box-shadow: 10px 10px 0px #000000;
+            padding: 30px 24px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .splash-logo {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 15px;
+            animation: pulseSpider 2s infinite ease-in-out;
+        }
+
+        .comic-loader-wrap {
+            width: 100%;
+            height: 28px;
+            background: #FFFFFF;
+            border: 4px solid var(--dark-black);
+            margin: 20px 0;
+            padding: 2px;
+            position: relative;
+        }
+
+        .comic-loader-bar {
+            height: 100%;
+            width: 0%;
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--yellow-accent),
+                var(--yellow-accent) 10px,
+                var(--spider-blue) 10px,
+                var(--spider-blue) 20px
+            );
+            transition: width 0.1s linear;
+        }
+
+        .app-header {
+            background: var(--spider-red);
+            color: #FFFFFF;
+            border-bottom: var(--border-thick);
+            padding: 12px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 0 var(--dark-black);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-title {
+            font-size: 28px;
+            line-height: 1;
+            text-shadow: 3px 3px 0px var(--dark-black);
+        }
+
+        .clock-badge {
+            background: var(--dark-black);
+            color: var(--yellow-accent);
+            border: 2px solid #FFFFFF;
+            padding: 4px 8px;
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--dark-black);
+            border-top: var(--border-thick);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            z-index: 500;
+            height: 72px;
+        }
+
+        .nav-item {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: none;
+            border-right: 3px solid var(--dark-black);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+
+        .nav-item:last-child { border-right: none; }
+
+        .nav-item.active {
+            background: var(--yellow-accent);
+            color: var(--dark-black);
+            transform: translateY(-4px);
+            border-top: 4px solid var(--dark-black);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+            animation: comicPop 0.22s ease-out;
+        }
+
+        .welcome-banner {
+            background: var(--spider-blue);
+            color: #FFFFFF;
+            padding: 18px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .tagline-pill {
+            display: inline-block;
+            background: var(--yellow-accent);
+            color: var(--dark-black);
+            border: 3px solid var(--dark-black);
+            padding: 3px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            box-shadow: 2px 2px 0 var(--dark-black);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .stat-box {
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Bangers', cursive;
+            font-size: 30px;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .cat-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+        .cat-scroll::-webkit-scrollbar { display: none; }
+
+        .cat-chip {
+            white-space: nowrap;
+            padding: 8px 14px;
+            font-weight: 700;
+            font-size: 13px;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 3px solid var(--dark-black);
+            box-shadow: 3px 3px 0 var(--dark-black);
+            cursor: pointer;
+        }
+
+        .cat-chip.active {
+            background: var(--spider-red);
+            color: #FFFFFF;
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--dark-black);
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .apps-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 18px;
+            }
+        }
+
+        .app-card {
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            position: relative;
+            color: var(--dark-black);
+        }
+
+        .app-card:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 7px 7px 0 var(--dark-black);
+        }
+
+        .app-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .app-icon-box {
+            width: 46px;
+            height: 46px;
+            background: #FFFFFF;
+            border: 3px solid var(--dark-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 3px 3px 0 var(--dark-black);
+        }
+
+        .fav-btn {
+            background: #FFFFFF;
+            border: 2px solid var(--dark-black);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 2px 2px 0 var(--dark-black);
+        }
+
+        .fav-btn.is-fav {
+            background: var(--yellow-accent);
+        }
+
+        .app-cat-tag {
+            font-size: 10px;
+            font-weight: 700;
+            background: var(--dark-black);
+            color: #FFFFFF;
+            padding: 2px 6px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .app-name {
+            font-family: 'Bangers', cursive;
+            font-size: 21px;
+            letter-spacing: 0.8px;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .app-desc {
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+
+        #tool-workspace {
+            position: fixed;
+            inset: 0;
+            z-index: 800;
+            background: var(--bg-main);
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        #tool-workspace.open {
+            display: flex;
+            animation: comicPop 0.2s ease-out;
+        }
+
+        .tool-topbar {
+            background: var(--dark-black);
+            color: #FFFFFF;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 4px solid var(--spider-red);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .tool-body {
+            padding: 16px;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        #toast-container {
+            position: fixed;
+            top: 76px;
+            right: 16px;
+            left: 16px;
+            z-index: 9000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none;
+            gap: 8px;
+        }
+
+        .comic-toast {
+            background: var(--yellow-accent);
+            color: var(--dark-black);
+            border: 4px solid var(--dark-black);
+            box-shadow: 5px 5px 0 var(--dark-black);
+            padding: 10px 18px;
+            font-weight: 700;
+            font-size: 14px;
+            max-width: 400px;
+            animation: comicPop 0.2s ease-out;
+        }
+
+        .app-footer {
+            margin-top: 32px;
+            background: var(--dark-black);
+            color: #FFFFFF;
+            border-top: 5px solid var(--spider-red);
+            padding: 24px 16px;
+            text-align: center;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .calc-btn {
+            padding: 16px;
+            font-size: 20px;
+            font-family: 'Space Mono', monospace;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+        }
+        .cal-day {
+            padding: 10px 4px;
+            border: 2px solid var(--dark-black);
+            background: #FFFFFF;
+            color: var(--dark-black);
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .cal-day.today {
+            background: var(--spider-red);
+            color: #FFFFFF;
+        }
+        .cal-day.has-event {
+            border-bottom: 5px solid var(--spider-blue);
+        }
+
+        .ai-bubble {
+            padding: 12px 14px;
+            border: 3px solid var(--dark-black);
+            box-shadow: 3px 3px 0 var(--dark-black);
+            max-width: 88%;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .ai-bubble-user {
+            background: var(--spider-blue);
+            color: #FFFFFF;
+            align-self: flex-end;
+            font-weight: 700;
+        }
+        .ai-bubble-bot {
+            background: var(--yellow-accent);
+            color: var(--dark-black);
+            align-self: flex-start;
+            font-weight: 600;
+        }
+        .ai-sources {
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 2px dashed rgba(16, 16, 16, 0.3);
+            font-size: 11px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .ai-source-link {
+            background: #FFFFFF;
+            color: #101010;
+            border: 2px solid #101010;
+            padding: 2px 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <svg class="web-bg-svg" viewBox="0 0 400 400" preserveAspectRatio="none">
+            <g stroke="#101010" stroke-width="3" fill="none">
+                <line x1="200" y1="200" x2="0" y2="0"/><line x1="200" y1="200" x2="200" y2="0"/>
+                <line x1="200" y1="200" x2="400" y2="0"/><line x1="200" y1="200" x2="400" y2="200"/>
+                <line x1="200" y1="200" x2="400" y2="400"/><line x1="200" y1="200" x2="200" y2="400"/>
+                <line x1="200" y1="200" x2="0" y2="400"/><line x1="200" y1="200" x2="0" y2="200"/>
+                <circle cx="200" cy="200" r="50"/><circle cx="200" cy="200" r="100"/>
+                <circle cx="200" cy="200" r="150"/><circle cx="200" cy="200" r="210"/>
+            </g>
+        </svg>
+
+        <div class="splash-card pop-in">
+            <svg class="splash-logo" viewBox="0 0 120 120">
+                <rect x="6" y="6" width="108" height="108" fill="#E62429" stroke="#FFFFFF" stroke-width="5"/>
+                <path d="M60 6 L60 114 M6 60 L114 60 M15 15 L105 105 M105 15 L15 105" stroke="#101010" stroke-width="2.5"/>
+                <circle cx="60" cy="60" r="24" fill="none" stroke="#101010" stroke-width="2"/>
+                <circle cx="60" cy="60" r="42" fill="none" stroke="#101010" stroke-width="2"/>
+                <path d="M22 48 Q40 42 52 64 Q36 74 22 48 Z" fill="#FFFFFF" stroke="#101010" stroke-width="5"/>
+                <path d="M98 48 Q80 42 68 64 Q84 74 98 48 Z" fill="#FFFFFF" stroke="#101010" stroke-width="5"/>
+            </svg>
+
+            <div style="background: var(--yellow-accent); color: var(--dark-black); font-weight: 700; padding: 3px 10px; display: inline-block; border: 2px solid #FFF; font-size: 12px; margin-bottom: 8px;">
+                FINAL APK v1.0.0 • VANZZ NEW ERA
+            </div>
+            <h1 style="font-size: 46px; color: #FFFFFF; text-shadow: 4px 4px 0 var(--spider-red); line-height: 1;">
+                SPIDER HUB
+            </h1>
+            <p style="font-weight: 700; color: var(--yellow-accent); margin-top: 6px; font-size: 15px;">
+                WELCOME TO SPIDER HUB
+            </p>
+
+            <div class="comic-loader-wrap">
+                <div id="splash-bar" class="comic-loader-bar"></div>
+            </div>
+            <p id="splash-status" class="mono-font" style="font-size: 12px; margin-bottom: 18px;">
+                INITIALIZING WEB-SHOOTERS... 0%
+            </p>
+
+            <button id="start-now-btn" class="brutal-btn btn-yellow" style="width: 100%; font-size: 20px; padding: 14px; display: none;" onclick="enterHub()">
+                ⚡ START NOW ⚡
+            </button>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <header class="app-header">
+        <div class="header-brand">
+            <svg width="38" height="38" viewBox="0 0 100 100" style="border: 3px solid #101010; background: #101010; flex-shrink: 0;">
+                <rect width="100" height="100" fill="#E62429"/>
+                <path d="M15 40 Q35 35 45 55 Q30 65 15 40 Z" fill="#FFF" stroke="#101010" stroke-width="4"/>
+                <path d="M85 40 Q65 35 55 55 Q70 65 85 40 Z" fill="#FFF" stroke="#101010" stroke-width="4"/>
+            </svg>
+            <div>
+                <div class="header-title comic-font">SPIDER HUB</div>
+                <div style="font-size: 10px; font-weight: 700; background: #101010; padding: 1px 5px; display: inline-block;">
+                    FINAL APK EDITION
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <button class="brutal-btn btn-yellow" style="padding: 6px 10px; font-size: 12px;" onclick="toggleFullScreen()" title="Fullscreen">
+                ⛶
+            </button>
+            <div class="clock-badge">
+                <div id="header-time">00:00:00</div>
+                <div id="header-date" style="font-size: 10px; color: #FFF;">16 DES 2026</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="tab-home" class="page-section active">
+            <div class="brutal-box welcome-banner">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+                    <div>
+                        <span class="tagline-pill">🕷️ SPIDER-SENSE ACTIVE</span>
+                        <h2 style="font-size: 28px; text-shadow: 3px 3px 0 #101010; line-height: 1.1;">
+                            HALO, <span id="home-username">PETER PARKER</span>!
+                        </h2>
+                        <p style="font-size: 12px; font-weight: 700; margin-top: 6px; background: #101010; padding: 6px 10px; border: 2px solid #FFF;">
+                            "WITH GREAT POWER COMES GREAT RESPONSIBILITY."
+                        </p>
+                    </div>
+                    <svg width="64" height="64" viewBox="0 0 100 100" style="flex-shrink: 0;">
+                        <circle cx="50" cy="50" r="46" fill="#FFD52A" stroke="#101010" stroke-width="5"/>
+                        <ellipse cx="50" cy="52" rx="14" ry="20" fill="#101010"/>
+                        <circle cx="50" cy="30" r="8" fill="#101010"/>
+                        <path d="M38 42 L15 25 M36 50 L10 50 M38 58 L15 75 M62 42 L85 25 M64 50 L90 50 M62 58 L85 75" stroke="#101010" stroke-width="5" stroke-linecap="square"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="brutal-box stat-box" style="background: var(--yellow-accent); color: var(--dark-black);">
+                    <div class="stat-num">50</div>
+                    <div class="stat-label">TOTAL TOOLS</div>
+                </div>
+                <div class="brutal-box stat-box" style="background: var(--spider-red); color: #FFFFFF;">
+                    <div class="stat-num" id="stat-opened">0</div>
+                    <div class="stat-label">TOOLS DIBUKA</div>
+                </div>
+                <div class="brutal-box stat-box" style="background: #FFFFFF; color: var(--dark-black);">
+                    <div class="stat-num" id="stat-favs">0</div>
+                    <div class="stat-label">FAVORIT</div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 16px; display: flex; gap: 8px;">
+                <input type="text" id="home-search" class="brutal-input" placeholder="🔍 CARI 50 SPIDER TOOLS..." onkeyup="handleSearch(this.value)">
+                <button class="brutal-btn btn-red" onclick="switchTab('apps')">ALL</button>
+            </div>
+
+            <div style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="font-size: 22px;">⚡ KATEGORI CEPAT</h3>
+                <span style="font-size: 11px; font-weight: 700;">GESER ➔</span>
+            </div>
+            <div class="cat-scroll" id="home-cat-list"></div>
+
+            <div id="recent-section" style="margin-bottom: 20px; display: none;">
+                <h3 style="font-size: 20px; margin-bottom: 8px;">🕒 TERAKHIR DIGUNAKAN</h3>
+                <div id="recent-list" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px;"></div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3 style="font-size: 24px;" id="home-grid-title">🕸️ SEMUA SPIDER TOOLS (50)</h3>
+            </div>
+            <div class="apps-grid" id="home-apps-grid"></div>
+        </section>
+
+        <section id="tab-apps" class="page-section">
+            <div class="brutal-box" style="padding: 16px; margin-bottom: 16px; background: var(--yellow-accent); color: var(--dark-black);">
+                <h2 style="font-size: 30px;">📦 DIREKTORI 50 APLIKASI</h2>
+                <p style="font-size: 13px; font-weight: 700;">Pilih kategori atau cari tools yang siap digunakan secara instan.</p>
+                <div style="margin-top: 12px;">
+                    <input type="text" id="apps-search" class="brutal-input" placeholder="🔍 KETIK NAMA APLIKASI / FUNGSI..." onkeyup="filterAppsPage()">
+                </div>
+            </div>
+
+            <div class="cat-scroll" id="apps-cat-list"></div>
+            <div class="apps-grid" id="all-apps-grid"></div>
+        </section>
+
+        <section id="tab-favorites" class="page-section">
+            <div class="brutal-box" style="padding: 16px; margin-bottom: 16px; background: var(--spider-red); color: #FFFFFF;">
+                <h2 style="font-size: 30px; text-shadow: 2px 2px 0 #101010;">⭐ SPIDER FAVORITES</h2>
+                <p style="font-size: 13px; font-weight: 700;">Akses cepat ke tools andalan pilihanmu.</p>
+            </div>
+
+            <div class="apps-grid" id="fav-apps-grid"></div>
+            <div id="empty-fav-msg" class="brutal-box" style="padding: 30px; text-align: center; display: none;">
+                <div style="font-size: 40px; margin-bottom: 10px;">🕸️</div>
+                <h3 style="font-size: 24px;">BELUM ADA FAVORIT</h3>
+                <p style="font-size: 13px; margin-bottom: 14px;">Klik ikon bintang (★) pada kartu aplikasi untuk menyimpannya di sini.</p>
+                <button class="brutal-btn btn-yellow" onclick="switchTab('apps')">JELAJAHI 50 TOOLS</button>
+            </div>
+        </section>
+
+        <section id="tab-profile" class="page-section">
+            <div class="brutal-box" style="padding: 20px; margin-bottom: 18px;">
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+                    <div style="width: 76px; height: 76px; background: var(--spider-red); border: 4px solid var(--dark-black); box-shadow: 4px 4px 0 var(--dark-black); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg width="54" height="54" viewBox="0 0 100 100">
+                            <path d="M15 42 Q35 35 45 55 Q30 65 15 40 Z" fill="#FFF" stroke="#101010" stroke-width="5"/>
+                            <path d="M85 42 Q65 35 55 55 Q70 65 85 40 Z" fill="#FFF" stroke="#101010" stroke-width="5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span style="background: var(--yellow-accent); color: var(--dark-black); border: 2px solid var(--dark-black); padding: 2px 8px; font-size: 11px; font-weight: 700;">
+                            STATUS: FINAL BUILD
+                        </span>
+                        <h2 id="profile-display-name" style="font-size: 28px; margin-top: 4px;">PETER PARKER</h2>
+                        <p class="mono-font" style="font-size: 12px;">ID: #SPDR-2026-FINAL</p>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; font-weight: 700; font-size: 12px; margin-bottom: 6px;">UBAH USERNAME HERO:</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="username-input" class="brutal-input" placeholder="Masukkan nama...">
+                        <button class="brutal-btn btn-blue" onclick="saveUsername()">SIMPAN</button>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="border: 3px solid var(--dark-black); padding: 10px; background: var(--web-white); color: var(--dark-black);">
+                        <div style="font-size: 11px; font-weight: 700;">TOTAL SESI TOOLS</div>
+                        <div class="comic-font" style="font-size: 26px;" id="prof-stat-opened">0</div>
+                    </div>
+                    <div style="border: 3px solid var(--dark-black); padding: 10px; background: var(--web-white); color: var(--dark-black);">
+                        <div style="font-size: 11px; font-weight: 700;">APLIKASI FAVORIT</div>
+                        <div class="comic-font" style="font-size: 26px;" id="prof-stat-fav">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="brutal-box" style="padding: 20px;">
+                <h3 style="font-size: 24px; margin-bottom: 14px;">⚙️ PENGATURAN SISTEM</h3>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 3px solid var(--dark-black);">
+                    <div>
+                        <div style="font-weight: 700;">DARK MODE / LIGHT MODE</div>
+                        <div style="font-size: 12px; opacity: 0.8;">Ubah tema kontras tinggi</div>
+                    </div>
+                    <button id="theme-toggle-btn" class="brutal-btn btn-yellow" onclick="toggleTheme()">🌙 DARK</button>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 3px solid var(--dark-black);">
+                    <div>
+                        <div style="font-weight: 700;">MODE FULLSCREEN</div>
+                        <div style="font-size: 12px; opacity: 0.8;">Tampilan layar penuh seperti APK</div>
+                    </div>
+                    <button class="brutal-btn btn-blue" onclick="toggleFullScreen()">⛶ AKTIFKAN</button>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 3px solid var(--dark-black);">
+                    <div>
+                        <div style="font-weight: 700;">INSTALL WEB APK (PWA)</div>
+                        <div style="font-size: 12px; opacity: 0.8;">Pasang ke layar utama Android</div>
+                    </div>
+                    <button class="brutal-btn btn-red" onclick="installPWA()">📲 INSTALL</button>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px;">
+                    <div>
+                        <div style="font-weight: 700; color: var(--spider-red);">RESET DATA LOKAL</div>
+                        <div style="font-size: 12px; opacity: 0.8;">Hapus catatan, riwayat & pengaturan</div>
+                    </div>
+                    <button class="brutal-btn btn-black" onclick="confirmResetData()">🗑️ RESET</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer brutal-box">
+            <div class="comic-font" style="font-size: 28px; color: var(--yellow-accent); letter-spacing: 2px;">
+                SPIDER HUB
+            </div>
+            <div style="font-weight: 700; font-size: 14px; margin: 4px 0;">
+                Developed by <span style="background: var(--spider-red); padding: 2px 8px; border: 2px solid #FFF;">VANZZ NEW ERA</span>
+            </div>
+            <div class="mono-font" style="font-size: 12px; color: #CCCCCC; margin-top: 6px;">
+                Version 1.0.0 Final • 50 Tools Edition<br>
+                © 2026 All Rights Reserved.
+            </div>
+        </footer>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+            <span style="font-size: 20px;">🏠</span>
+            <span>HOME</span>
+        </button>
+        <button class="nav-item" data-tab="apps" onclick="switchTab('apps')">
+            <span style="font-size: 20px;">🕸️</span>
+            <span>APPS (50)</span>
+        </button>
+        <button class="nav-item" data-tab="favorites" onclick="switchTab('favorites')">
+            <span style="font-size: 20px;">⭐</span>
+            <span>FAVORITES</span>
+        </button>
+        <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">
+            <span style="font-size: 20px;">🕷️</span>
+            <span>PROFILE</span>
+        </button>
+    </nav>
+
+    <div id="tool-workspace">
+        <div class="tool-topbar">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <button class="brutal-btn btn-yellow" style="padding: 6px 12px;" onclick="closeTool()">
+                    ⬅ KEMBALI
+                </button>
+                <div>
+                    <div id="ws-title" class="comic-font" style="font-size: 22px; line-height: 1;">TOOL NAME</div>
+                    <div id="ws-cat" style="font-size: 10px; color: var(--yellow-accent); font-weight: 700;">CATEGORY</div>
+                </div>
+            </div>
+            <button id="ws-fav-btn" class="brutal-btn btn-white" style="padding: 6px 10px;" onclick="toggleCurrentToolFav()">
+                ☆
+            </button>
+        </div>
+
+        <div id="tool-body" class="tool-body"></div>
+    </div>
+
+    <script>
+        (function setupPWA() {
+            const manifest = {
+                name: "SPIDER HUB - VANZZ NEW ERA",
+                short_name: "SPIDER HUB",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#E62429",
+                theme_color: "#E62429",
+                description: "All-in-One Brutalist Superhero Web APK",
+                icons: [{
+                    src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23E62429'/><path d='M15 40 Q35 35 45 55 Q30 65 15 40 Z' fill='%23FFF' stroke='%23101010' stroke-width='4'/><path d='M85 40 Q65 35 55 55 Q70 65 85 40 Z' fill='%23FFF' stroke='%23101010' stroke-width='4'/></svg>",
+                    sizes: "192x192",
+                    type: "image/svg+xml"
+                }]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
+        })();
+
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        function installPWA() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+            } else {
+                showToast("📲 Buka menu browser (⋮) lalu pilih 'Tambahkan ke Layar Utama'!");
+            }
+        }
+
+        const STORAGE_KEY = 'spider_hub_final_state_v1';
+        let appState = {
+            username: 'PETER PARKER',
+            darkMode: false,
+            favorites: ['ai-assistant', 'calculator', 'notes'],
+            history: [],
+            openedCount: 0,
+            geminiApiKey: '',
+            aiUseSearch: true,
+            aiHistory: [],
+            notes: [{ id: 1, title: 'Misi Patroli Queens', content: 'Cek cairan web-shooter sebelum jam 8 malam.', date: '15/12/2026' }],
+            todos: [
+                { id: 1, text: 'Upgrade Spider-Suit MK IV', done: false },
+                { id: 2, text: 'Beli pizza untuk Bibi May', done: true }
+            ],
+            events: { '2026-12-16': 'Rilis Final SPIDER HUB 50 Tools!' },
+            downloaderBackendUrl: '',
+            socialDownloads: []
+        };
+
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    appState = { ...appState, ...JSON.parse(saved) };
+                }
+            } catch (e) {}
+            applyTheme();
+            updateProfileUI();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {}
+            updateStatsUI();
+        }
+
+        const CATEGORIES = ['ALL', 'INTERNET', 'PRODUCTIVITY', 'CREATIVE TOOLS', 'UTILITIES', 'ENTERTAINMENT', 'AI TOOLS', 'DEVELOPER', 'IMAGE & PDF', 'SOCIAL DOWNLOADER'];
+
+        const SPIDER_TOOLS = [
+            // === 20 TOOLS ASLI ===
+            { id: 'browser', name: 'Spider Browser', cat: 'INTERNET', icon: '🌐', color: '#FFD52A', desc: 'Jelajahi situs web langsung di dalam frame cepat.' },
+            { id: 'downloader', name: 'Spider Downloader', cat: 'INTERNET', icon: '⬇️', color: '#4ADE80', desc: 'Pratinjau & unduh video / media dari tautan langsung.' },
+            { id: 'music', name: 'Spider Music', cat: 'ENTERTAINMENT', icon: '🎧', color: '#F472B6', desc: 'Pemutar synth beat bawaan + pemutar file audio lokal.' },
+            { id: 'notes', name: 'Spider Notes', cat: 'PRODUCTIVITY', icon: '📝', color: '#FACC15', desc: 'Catatan digital cepat tersimpan otomatis di perangkat.' },
+            { id: 'calculator', name: 'Spider Calculator', cat: 'UTILITIES', icon: '🧮', color: '#60A5FA', desc: 'Kalkulator taktis cepat dan presisi.' },
+            { id: 'qr-gen', name: 'Spider QR Generator', cat: 'UTILITIES', icon: '🏁', color: '#FFFFFF', desc: 'Buat QR Code instan untuk teks, link, atau WiFi.' },
+            { id: 'qr-scan', name: 'Spider QR Scanner', cat: 'UTILITIES', icon: '📷', color: '#FB923C', desc: 'Pindai QR Code via kamera atau unggah gambar QR.' },
+            { id: 'password', name: 'Spider Password Gen', cat: 'UTILITIES', icon: '🔐', color: '#F87171', desc: 'Generator sandi acak super kuat anti-retas.' },
+            { id: 'translator', name: 'Spider Translator', cat: 'INTERNET', icon: '🗣️', color: '#38BDF8', desc: 'Penerjemah multi-bahasa cepat.' },
+            { id: 'weather', name: 'Spider Weather', cat: 'UTILITIES', icon: '⛈️', color: '#93C5FD', desc: 'Pantau suhu & angin kota secara real-time.' },
+            { id: 'clock', name: 'Spider Clock', cat: 'UTILITIES', icon: '⏱️', color: '#FDE047', desc: 'Jam digital presisi & stopwatch taktis.' },
+            { id: 'calendar', name: 'Spider Calendar', cat: 'PRODUCTIVITY', icon: '📅', color: '#A78BFA', desc: 'Kalender interaktif dan pencatat jadwal pengingat.' },
+            { id: 'todo', name: 'Spider Todo', cat: 'PRODUCTIVITY', icon: '✅', color: '#34D399', desc: 'Daftar misi harian dengan status selesai.' },
+            { id: 'editor', name: 'Spider Text Editor', cat: 'PRODUCTIVITY', icon: '📄', color: '#E5E7EB', desc: 'Editor dokumen teks dengan penghitung kata & ekspor .TXT.' },
+            { id: 'color', name: 'Spider Color Picker', cat: 'CREATIVE TOOLS', icon: '🎨', color: '#FB7185', desc: 'Ekstrak kode warna HEX, RGB & palet brutalist.' },
+            { id: 'converter', name: 'Spider Unit Converter', cat: 'UTILITIES', icon: '⚖️', color: '#2DD4BF', desc: 'Konversi panjang, berat, suhu, dan kecepatan instan.' },
+            { id: 'image', name: 'Spider Image Tools', cat: 'CREATIVE TOOLS', icon: '🖼️', color: '#C084FC', desc: 'Kompres & ubah ukuran (resize) gambar langsung di HP.' },
+            { id: 'files', name: 'Spider File Manager', cat: 'PRODUCTIVITY', icon: '📁', color: '#FBBF24', desc: 'Kelola brankas file lokal, preview & unduh ulang.' },
+            { id: 'typing', name: 'Spider Typing Test', cat: 'ENTERTAINMENT', icon: '⌨️', color: '#FCA5A5', desc: 'Uji kecepatan mengetik WPM dengan refleks Spider-Sense.' },
+            { id: 'ai-assistant', name: 'Spider AI Assistant', cat: 'AI TOOLS', icon: '🤖', color: '#FFD52A', desc: 'Asisten cerdas bertenaga Gemini 3 Flash + Google Search.' },
+
+            // === 30 TOOLS TAMBAHAN (GENAP 50 TOOLS) ===
+            { id: 'pass-check', name: 'Password Strength', cat: 'UTILITIES', icon: '🛡️', color: '#F87171', desc: 'Cek kekuatan, entropi bit & estimasi keamanan password.' },
+            { id: 'text-enc', name: 'Text Encoder', cat: 'DEVELOPER', icon: '🔒', color: '#93C5FD', desc: 'Encode teks ke Hexadecimal, Binary, ROT13, dan ASCII.' },
+            { id: 'text-dec', name: 'Text Decoder', cat: 'DEVELOPER', icon: '🔓', color: '#38BDF8', desc: 'Decode payload Hex, Binary, ROT13, dan ASCII ke teks.' },
+            { id: 'base64', name: 'Base64 Converter', cat: 'DEVELOPER', icon: '⇄', color: '#A78BFA', desc: 'Konversi teks UTF-8 ke Base64 dan sebaliknya.' },
+            { id: 'json-fmt', name: 'JSON Formatter', cat: 'DEVELOPER', icon: '🧾', color: '#FACC15', desc: 'Validasi, rapikan (pretty-print), dan minify kode JSON.' },
+            { id: 'html-ed', name: 'HTML Sandbox Editor', cat: 'DEVELOPER', icon: '💻', color: '#FB923C', desc: 'Editor HTML5 live dengan pratinjau iframe terisolasi.' },
+            { id: 'css-play', name: 'CSS Playground', cat: 'DEVELOPER', icon: '🎭', color: '#F472B6', desc: 'Uji kode CSS secara langsung di dalam kotak sandbox.' },
+            { id: 'js-play', name: 'JS Sandbox Runner', cat: 'DEVELOPER', icon: '⚡', color: '#FFD52A', desc: 'Jalankan kode JavaScript aman dengan log console.' },
+            { id: 'grad-gen', name: 'Gradient Generator', cat: 'CREATIVE TOOLS', icon: '🌈', color: '#FB7185', desc: 'Buat gradasi warna CSS linear & radial siap salin.' },
+            { id: 'word-count', name: 'Word Counter', cat: 'PRODUCTIVITY', icon: '🔢', color: '#E5E7EB', desc: 'Hitung jumlah kata, karakter, kalimat & waktu baca.' },
+            { id: 'case-conv', name: 'Case Converter', cat: 'PRODUCTIVITY', icon: '🔠', color: '#34D399', desc: 'Ubah teks ke UPPERCASE, lowercase, Title, camelCase.' },
+            { id: 'countdown', name: 'Countdown Timer', cat: 'UTILITIES', icon: '⏳', color: '#FDE047', desc: 'Penghitung waktu mundur dengan alarm suara.' },
+            { id: 'img-res', name: 'Image Resizer', cat: 'IMAGE & PDF', icon: '📐', color: '#C084FC', desc: 'Ubah dimensi lebar & tinggi gambar dalam piksel.' },
+            { id: 'img-conv', name: 'Image Converter', cat: 'IMAGE & PDF', icon: '🔄', color: '#60A5FA', desc: 'Konversi format gambar antara PNG, JPEG, dan WEBP.' },
+            { id: 'pdf-merge', name: 'PDF Merger', cat: 'IMAGE & PDF', icon: '📑', color: '#F87171', desc: 'Gabungkan beberapa file PDF menjadi satu dokumen.' },
+            { id: 'pdf-split', name: 'PDF Splitter', cat: 'IMAGE & PDF', icon: '✂️', color: '#FB923C', desc: 'Ekstrak halaman tertentu dari PDF ke file baru.' },
+            { id: 'pdf-img', name: 'PDF to Image', cat: 'IMAGE & PDF', icon: '🖼️', color: '#4ADE80', desc: 'Ubah halaman dokumen PDF menjadi gambar PNG.' },
+            { id: 'barcode-gen', name: 'Barcode Generator', cat: 'UTILITIES', icon: '📊', color: '#FFFFFF', desc: 'Buat barcode CODE128, CODE39 & EAN13 siap unduh.' },
+            { id: 'url-enc', name: 'URL Encoder/Decoder', cat: 'DEVELOPER', icon: '🔗', color: '#2DD4BF', desc: 'Encode dan decode parameter URL / URI dengan aman.' },
+            { id: 'md-ed', name: 'Markdown Editor', cat: 'DEVELOPER', icon: '📝', color: '#93C5FD', desc: 'Editor Markdown dengan pratinjau HTML real-time.' },
+            { id: 'tts', name: 'Text to Speech', cat: 'CREATIVE TOOLS', icon: '🔊', color: '#F472B6', desc: 'Ubah teks menjadi suara ucapan langsung di browser.' },
+            { id: 'ai-avatar', name: 'AI Avatar Studio', cat: 'AI TOOLS', icon: '🦸', color: '#FFD52A', desc: 'Buat gambar avatar AI kustom dari deskripsi teks.' },
+            { id: '3d-text', name: '3D Text Maker', cat: 'CREATIVE TOOLS', icon: '🧊', color: '#38BDF8', desc: 'Generator banner teks 3D WebGL interaktif + unduh PNG.' },
+            { id: 'hacker-term', name: 'Spider Terminal', cat: 'ENTERTAINMENT', icon: '📟', color: '#4ADE80', desc: 'Simulasi terminal command-line interaktif Spider-OS.' },
+            { id: 'logo-maker', name: 'Brutalist Logo Maker', cat: 'CREATIVE TOOLS', icon: '🛡️', color: '#F87171', desc: 'Desain logo geometris dengan warna & bentuk kustom.' },
+            { id: 'wall-studio', name: 'AI Wallpaper Studio', cat: 'AI TOOLS', icon: '🌄', color: '#A78BFA', desc: 'Generate wallpaper HD HP & Desktop menggunakan AI.' },
+            { id: 'ip-info', name: 'IP & Network Info', cat: 'INTERNET', icon: '📡', color: '#60A5FA', desc: 'Cek alamat IP publik, ISP, negara & zona waktu.' },
+            { id: 'file-insp', name: 'File Hash Inspector', cat: 'DEVELOPER', icon: '🔍', color: '#FACC15', desc: 'Hitung hash SHA-256 & inspeksi tipe MIME file lokal.' },
+            { id: 'voice-rec', name: 'Voice Recorder', cat: 'CREATIVE TOOLS', icon: '🎙️', color: '#FB7185', desc: 'Rekam suara dari mikrofon & unduh audio WebM.' },
+            { id: 'social-dl', name: 'Social Media DL', cat: 'SOCIAL DOWNLOADER', icon: '📥', color: '#4ADE80', desc: 'Analisis & unduh TikTok, IG, YT, FB & X via backend API.' }
+        ];
+
+        let activeHomeCat = 'ALL';
+        let activeAppsCat = 'ALL';
+        let currentOpenToolId = null;
+
+        let splashBooted = false;
+        function initSpiderHubApp() {
+            if (splashBooted) return;
+            splashBooted = true;
+
+            try { loadState(); } catch (e) {}
+            try { startClock(); } catch (e) {}
+            try { renderCategories(); } catch (e) {}
+            try { renderAllGrids(); } catch (e) {}
+            try { updateStatsUI(); } catch (e) {}
+
+            let progress = 0;
+            const bar = document.getElementById('splash-bar');
+            const status = document.getElementById('splash-status');
+            const startBtn = document.getElementById('start-now-btn');
+
+            function finishSplash() {
+                progress = 100;
+                if (bar) bar.style.width = '100%';
+                if (status) status.innerText = 'SYSTEM READY! 100%';
+                if (startBtn) startBtn.style.display = 'inline-flex';
+            }
+
+            if (bar) bar.style.width = '12%';
+            if (status) status.innerText = 'LOADING 50 SPIDER MODULES... 12%';
+
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 20) + 18;
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    finishSplash();
+                } else {
+                    if (bar) bar.style.width = progress + '%';
+                    if (status) status.innerText = `LOADING 50 SPIDER MODULES... ${progress}%`;
+                }
+            }, 110);
+            activeIntervals.push(interval);
+
+            setTimeout(finishSplash, 1400);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initSpiderHubApp);
+        } else {
+            initSpiderHubApp();
+        }
+        window.addEventListener('load', initSpiderHubApp);
+
+        function enterHub() {
+            const splash = document.getElementById('splash-screen');
+            if (splash) splash.classList.add('hidden');
+            try {
+                if (!document.getElementById('home-apps-grid')?.innerHTML) {
+                    renderCategories();
+                    renderAllGrids();
+                    updateStatsUI();
+                }
+            } catch (e) {}
+            showToast('🕷️ WELCOME TO SPIDER HUB (50 TOOLS)!');
+        }
+
+        function startClock() {
+            function tick() {
+                const now = new Date();
+                document.getElementById('header-time').innerText = now.toLocaleTimeString('id-ID', { hour12: false });
+                document.getElementById('header-date').innerText = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+
+                const toolClockEl = document.getElementById('live-tool-clock');
+                if (toolClockEl) {
+                    toolClockEl.innerText = now.toLocaleTimeString('id-ID', { hour12: false });
+                }
+            }
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById('tab-' + tabName).classList.add('active');
+            document.querySelector(`.nav-item[data-tab="${tabName}"]`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderAllGrids();
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'comic-toast';
+            toast.innerText = msg;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                toast.style.transition = '0.2s';
+                setTimeout(() => toast.remove(), 200);
+            }, 2400);
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {
+                    showToast('⚠️ Mode fullscreen tidak didukung browser ini.');
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        function toggleTheme() {
+            appState.darkMode = !appState.darkMode;
+            applyTheme();
+            saveState();
+            showToast(appState.darkMode ? '🌙 DARK MODE AKTIF' : '☀️ LIGHT MODE AKTIF');
+        }
+
+        function applyTheme() {
+            const btn = document.getElementById('theme-toggle-btn');
+            if (appState.darkMode) {
+                document.body.classList.add('dark-mode');
+                if (btn) btn.innerText = '☀️ LIGHT';
+            } else {
+                document.body.classList.remove('dark-mode');
+                if (btn) btn.innerText = '🌙 DARK';
+            }
+        }
+
+        function updateProfileUI() {
+            document.getElementById('home-username').innerText = appState.username;
+            document.getElementById('profile-display-name').innerText = appState.username;
+            document.getElementById('username-input').value = appState.username;
+        }
+
+        function saveUsername() {
+            const val = document.getElementById('username-input').value.trim();
+            if (!val) return showToast('⚠️ Nama tidak boleh kosong!');
+            appState.username = val.toUpperCase();
+            saveState();
+            updateProfileUI();
+            showToast('✅ USERNAME DIPERBARUI!');
+        }
+
+        function updateStatsUI() {
+            document.getElementById('stat-opened').innerText = appState.openedCount;
+            document.getElementById('stat-favs').innerText = appState.favorites.length;
+            document.getElementById('prof-stat-opened').innerText = appState.openedCount;
+            document.getElementById('prof-stat-fav').innerText = appState.favorites.length;
+
+            const recentSec = document.getElementById('recent-section');
+            const recentList = document.getElementById('recent-list');
+            if (appState.history.length > 0) {
+                recentSec.style.display = 'block';
+                recentList.innerHTML = appState.history.slice(0, 6).map(id => {
+                    const t = SPIDER_TOOLS.find(x => x.id === id);
+                    if (!t) return '';
+                    return `<button class="brutal-btn btn-white" style="white-space: nowrap; font-size: 12px; padding: 6px 10px;" onclick="openTool('${t.id}')">
+                        ${t.icon} ${t.name}
+                    </button>`;
+                }).join('');
+            } else {
+                recentSec.style.display = 'none';
+            }
+        }
+
+        function confirmResetData() {
+            const body = document.getElementById('tool-body');
+            document.getElementById('ws-title').innerText = 'KONFIRMASI RESET';
+            document.getElementById('ws-cat').innerText = 'SYSTEM';
+            document.getElementById('tool-workspace').classList.add('open');
+            body.innerHTML = `
+                <div class="brutal-box" style="padding: 24px; text-align: center; background: var(--spider-red); color: #FFF;">
+                    <h2 style="font-size: 32px; margin-bottom: 10px;">⚠️ HAPUS SEMUA DATA LOKAL?</h2>
+                    <p style="margin-bottom: 20px; font-weight: 700;">Catatan, tugas, jadwal, dan riwayat penggunaan akan direset ke awal.</p>
+                    <div style="display: flex; gap: 12px; justify-content: center;">
+                        <button class="brutal-btn btn-yellow" onclick="executeReset()">YA, RESET SEKARANG</button>
+                        <button class="brutal-btn btn-white" onclick="closeTool()">BATAL</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function executeReset() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        }
+
+        function renderCategories() {
+            const homeCatEl = document.getElementById('home-cat-list');
+            const appsCatEl = document.getElementById('apps-cat-list');
+
+            homeCatEl.innerHTML = CATEGORIES.map(cat => `
+                <button class="cat-chip ${activeHomeCat === cat ? 'active' : ''}" onclick="setHomeCat('${cat}')">${cat}</button>
+            `).join('');
+
+            appsCatEl.innerHTML = CATEGORIES.map(cat => `
+                <button class="cat-chip ${activeAppsCat === cat ? 'active' : ''}" onclick="setAppsCat('${cat}')">${cat}</button>
+            `).join('');
+        }
+
+        function setHomeCat(cat) {
+            activeHomeCat = cat;
+            renderCategories();
+            renderHomeGrid();
+        }
+
+        function setAppsCat(cat) {
+            activeAppsCat = cat;
+            renderCategories();
+            filterAppsPage();
+        }
+
+        function handleSearch(query) {
+            renderHomeGrid(query);
+        }
+
+        function createCardHTML(tool) {
+            const isFav = appState.favorites.includes(tool.id);
+            return `
+                <div class="app-card" style="background-color: ${tool.color};">
+                    <div>
+                        <div class="app-card-top">
+                            <div class="app-icon-box">${tool.icon}</div>
+                            <button class="fav-btn ${isFav ? 'is-fav' : ''}" onclick="toggleFav('${tool.id}', event)" title="Favorit">
+                                ${isFav ? '★' : '☆'}
+                            </button>
+                        </div>
+                        <span class="app-cat-tag">${tool.cat}</span>
+                        <div class="app-name">${tool.name}</div>
+                        <div class="app-desc">${tool.desc}</div>
+                    </div>
+                    <button class="brutal-btn btn-black" style="width: 100%; font-size: 13px; padding: 8px;" onclick="openTool('${tool.id}')">
+                        OPEN ➔
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderHomeGrid(searchQuery = '') {
+            const q = (searchQuery || document.getElementById('home-search').value).toLowerCase();
+            const filtered = SPIDER_TOOLS.filter(t => {
+                const matchCat = activeHomeCat === 'ALL' || t.cat === activeHomeCat;
+                const matchQ = t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.cat.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+            document.getElementById('home-grid-title').innerText = `🕸️ ${activeHomeCat} TOOLS (${filtered.length})`;
+            document.getElementById('home-apps-grid').innerHTML = filtered.map(createCardHTML).join('');
+        }
+
+        function filterAppsPage() {
+            const q = document.getElementById('apps-search').value.toLowerCase();
+            const filtered = SPIDER_TOOLS.filter(t => {
+                const matchCat = activeAppsCat === 'ALL' || t.cat === activeAppsCat;
+                const matchQ = t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+            document.getElementById('all-apps-grid').innerHTML = filtered.map(createCardHTML).join('');
+        }
+
+        function renderFavoritesGrid() {
+            const favTools = SPIDER_TOOLS.filter(t => appState.favorites.includes(t.id));
+            const grid = document.getElementById('fav-apps-grid');
+            const emptyMsg = document.getElementById('empty-fav-msg');
+            if (favTools.length === 0) {
+                grid.innerHTML = '';
+                emptyMsg.style.display = 'block';
+            } else {
+                emptyMsg.style.display = 'none';
+                grid.innerHTML = favTools.map(createCardHTML).join('');
+            }
+        }
+
+        function renderAllGrids() {
+            renderHomeGrid();
+            filterAppsPage();
+            renderFavoritesGrid();
+        }
+
+        function toggleFav(id, event) {
+            if (event) event.stopPropagation();
+            const idx = appState.favorites.indexOf(id);
+            if (idx > -1) {
+                appState.favorites.splice(idx, 1);
+                showToast('💔 Dihapus dari Favorit');
+            } else {
+                appState.favorites.push(id);
+                showToast('⭐ Ditambahkan ke Favorit!');
+            }
+            saveState();
+            renderAllGrids();
+            if (currentOpenToolId === id) {
+                document.getElementById('ws-fav-btn').innerText = appState.favorites.includes(id) ? '★' : '☆';
+            }
+        }
+
+        function toggleCurrentToolFav() {
+            if (currentOpenToolId) toggleFav(currentOpenToolId);
+        }
+
+        let activeIntervals = [];
+        let activeStream = null;
+
+        function openTool(toolId) {
+            const tool = SPIDER_TOOLS.find(t => t.id === toolId);
+            if (!tool) return showToast('⚠️ Tool tidak ditemukan!');
+
+            cleanupActiveTool();
+            currentOpenToolId = toolId;
+
+            appState.openedCount = (appState.openedCount || 0) + 1;
+            appState.history = [toolId, ...appState.history.filter(id => id !== toolId)].slice(0, 10);
+            saveState();
+
+            document.getElementById('ws-title').innerText = `${tool.icon} ${tool.name}`;
+            document.getElementById('ws-cat').innerText = tool.cat;
+            document.getElementById('ws-fav-btn').innerText = appState.favorites.includes(toolId) ? '★' : '☆';
+
+            const body = document.getElementById('tool-body');
+            body.innerHTML = '';
+
+            try {
+                switch (toolId) {
+                    case 'browser': buildSpiderBrowser(body); break;
+                    case 'downloader': buildSpiderDownloader(body); break;
+                    case 'music': buildSpiderMusic(body); break;
+                    case 'notes': buildSpiderNotes(body); break;
+                    case 'calculator': buildSpiderCalculator(body); break;
+                    case 'qr-gen': buildSpiderQRGen(body); break;
+                    case 'qr-scan': buildSpiderQRScan(body); break;
+                    case 'password': buildSpiderPassword(body); break;
+                    case 'translator': buildSpiderTranslator(body); break;
+                    case 'weather': buildSpiderWeather(body); break;
+                    case 'clock': buildSpiderClock(body); break;
+                    case 'calendar': buildSpiderCalendar(body); break;
+                    case 'todo': buildSpiderTodo(body); break;
+                    case 'editor': buildSpiderTextEditor(body); break;
+                    case 'color': buildSpiderColorPicker(body); break;
+                    case 'converter': buildSpiderUnitConverter(body); break;
+                    case 'image': buildSpiderImageTools(body); break;
+                    case 'files': buildSpiderFileManager(body); break;
+                    case 'typing': buildSpiderTypingTest(body); break;
+                    case 'ai-assistant': buildSpiderAI(body); break;
+                    case 'pass-check': buildPassCheck(body); break;
+                    case 'text-enc': buildTextEncoder(body); break;
+                    case 'text-dec': buildTextDecoder(body); break;
+                    case 'base64': buildBase64Tool(body); break;
+                    case 'json-fmt': buildJsonFormatter(body); break;
+                    case 'html-ed': buildHtmlSandbox(body); break;
+                    case 'css-play': buildCssPlayground(body); break;
+                    case 'js-play': buildJsSandbox(body); break;
+                    case 'grad-gen': buildGradientGen(body); break;
+                    case 'word-count': buildWordCounter(body); break;
+                    case 'case-conv': buildCaseConverter(body); break;
+                    case 'countdown': buildCountdownTimer(body); break;
+                    case 'img-res': buildImageResizer(body); break;
+                    case 'img-conv': buildImageConverter(body); break;
+                    case 'pdf-merge': buildPdfMerger(body); break;
+                    case 'pdf-split': buildPdfSplitter(body); break;
+                    case 'pdf-img': buildPdfToImage(body); break;
+                    case 'barcode-gen': buildBarcodeGen(body); break;
+                    case 'url-enc': buildUrlEncoder(body); break;
+                    case 'md-ed': buildMarkdownEditor(body); break;
+                    case 'tts': buildTextToSpeech(body); break;
+                    case 'ai-avatar': buildAiAvatarStudio(body); break;
+                    case '3d-text': build3dTextMaker(body); break;
+                    case 'hacker-term': buildHackerTerminal(body); break;
+                    case 'logo-maker': buildLogoMaker(body); break;
+                    case 'wall-studio': buildWallpaperStudio(body); break;
+                    case 'ip-info': buildIpInfoTool(body); break;
+                    case 'file-insp': buildFileInspector(body); break;
+                    case 'voice-rec': buildVoiceRecorder(body); break;
+                    case 'social-dl': buildSocialMediaDownloader(body); break;
+                    default: body.innerHTML = `<div class="brutal-box" style="padding:20px;">Tool sedang disiapkan.</div>`;
+                }
+            } catch (err) {
+                body.innerHTML = `<div class="brutal-box" style="padding:20px; background:var(--spider-red); color:#FFF;"><h3 style="font-size:24px;">⚠️ TERJADI KESALAHAN</h3><p class="mono-font" style="font-size:12px; margin-top:8px;">${escapeHTML(err.message)}</p></div>`;
+            }
+
+            document.getElementById('tool-workspace').classList.add('open');
+            document.getElementById('tool-workspace').scrollTop = 0;
+        }
+
+        function closeTool() {
+            cleanupActiveTool();
+            currentOpenToolId = null;
+            document.getElementById('tool-workspace').classList.remove('open');
+            renderAllGrids();
+        }
+
+        function cleanupActiveTool() {
+            activeIntervals.forEach(id => clearInterval(id));
+            activeIntervals = [];
+            if (activeStream) {
+                activeStream.getTracks().forEach(t => t.stop());
+                activeStream = null;
+            }
+            if (typeof stopHeroBeat === 'function') {
+                try { stopHeroBeat(); } catch (e) {}
+            }
+        }
+
+        function buildSpiderBrowser(container) {
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 14px; margin-bottom: 12px;">
+                    <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+                        <input type="text" id="browser-url" class="brutal-input" value="https://example.com" placeholder="Masukkan URL (https://...)">
+                        <button class="brutal-btn btn-red" onclick="loadBrowserUrl()">GO</button>
+                    </div>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <button class="brutal-btn btn-yellow" style="font-size: 11px; padding: 5px 10px;" onclick="quickBrowse('https://en.wikipedia.org')">Wikipedia</button>
+                        <button class="brutal-btn btn-yellow" style="font-size: 11px; padding: 5px 10px;" onclick="quickBrowse('https://example.com')">Example.com</button>
+                        <button class="brutal-btn btn-blue" style="font-size: 11px; padding: 5px 10px;" onclick="openExternalBrowser()">↗ Tab Baru</button>
+                    </div>
+                </div>
+                <div class="brutal-box" style="padding: 0; overflow: hidden; height: 62vh; background: #FFF;">
+                    <iframe id="spider-iframe" src="https://example.com" style="width: 100%; height: 100%; border: none;"></iframe>
+                </div>
+            `;
+        }
+        function normalizeUrl(raw) {
+            let u = raw.trim();
+            if (!u) return 'https://example.com';
+            if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+            return u;
+        }
+        function loadBrowserUrl() {
+            const url = normalizeUrl(document.getElementById('browser-url').value);
+            document.getElementById('browser-url').value = url;
+            document.getElementById('spider-iframe').src = url;
+        }
+        function quickBrowse(url) {
+            document.getElementById('browser-url').value = url;
+            document.getElementById('spider-iframe').src = url;
+        }
+        function openExternalBrowser() {
+            const url = normalizeUrl(document.getElementById('browser-url').value);
+            window.open(url, '_blank');
+        }
+
+        function buildSpiderDownloader(container) {
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 16px; margin-bottom: 16px;">
+                    <h3 style="font-size: 26px; margin-bottom: 6px;">🎬 SPIDER VIDEO DOWNLOADER</h3>
+                    <p style="font-size: 12px; margin-bottom: 12px;">Tempel tautan video langsung (MP4/WebM) untuk dipratinjau & diunduh ke perangkat.</p>
+                    <div style="display: flex; gap: 6px; margin-bottom: 10px;">
+                        <input type="text" id="dl-url" class="brutal-input" placeholder="https://...mp4">
+                        <button class="brutal-btn btn-yellow" onclick="pasteToDownloader()">📋 PASTE</button>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+                        <select id="dl-format" class="brutal-select">
+                            <option value="mp4-hd">🎬 VIDEO MP4 (HD)</option>
+                            <option value="mp4-sd">📱 VIDEO MP4 (SD)</option>
+                            <option value="mp3">🎵 AUDIO (MP3)</option>
+                        </select>
+                        <input type="text" id="dl-name" class="brutal-input" placeholder="Nama file (opsional)">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <button class="brutal-btn btn-blue" onclick="previewSpiderVideo()">👁️ PREVIEW</button>
+                        <button class="brutal-btn btn-red" onclick="triggerSpiderDownload()">⬇️ DOWNLOAD</button>
+                    </div>
+                </div>
+                <div id="dl-preview-box" class="brutal-box" style="padding: 14px; margin-bottom: 16px; background: var(--dark-black); color: #FFF; display: none;">
+                    <video id="dl-video-player" controls playsinline style="width: 100%; max-height: 280px; border: 3px solid #FFF; background: #000;"></video>
+                </div>
+                <div class="brutal-box" style="padding: 16px; background: var(--yellow-accent); color: var(--dark-black);">
+                    <button class="brutal-btn btn-white" style="font-size: 12px;" onclick="loadSampleVideo('https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4', 'SPIDER_ACTION_SAMPLE.mp4')">
+                        🎬 Muat Sample Video MP4
+                    </button>
+                </div>
+            `;
+        }
+        async function pasteToDownloader() {
+            try {
+                const text = await navigator.clipboard.readText();
+                if (text) document.getElementById('dl-url').value = text;
+            } catch {
+                showToast('⚠️ Tempel tautan secara manual pada kolom input.');
+            }
+        }
+        function loadSampleVideo(url, filename) {
+            document.getElementById('dl-url').value = url;
+            document.getElementById('dl-name').value = filename;
+            previewSpiderVideo();
+        }
+        function previewSpiderVideo() {
+            const url = document.getElementById('dl-url').value.trim();
+            if (!url) return showToast('⚠️ Masukkan URL video terlebih dahulu!');
+            const box = document.getElementById('dl-preview-box');
+            const player = document.getElementById('dl-video-player');
+            box.style.display = 'block';
+            player.src = url;
+            player.load();
+        }
+        async function triggerSpiderDownload() {
+            const url = document.getElementById('dl-url').value.trim();
+            if (!url) return showToast('⚠️ Masukkan URL video terlebih dahulu!');
+            const ext = document.getElementById('dl-format').value === 'mp3' ? '.mp3' : '.mp4';
+            const customName = document.getElementById('dl-name').value.trim() || ('SPIDER_MEDIA_' + Date.now() + ext);
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('Fetch failed');
+                const blob = await res.blob();
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = customName;
+                a.click();
+                showToast('✅ File berhasil diunduh!');
+            } catch {
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = customName;
+                a.target = '_blank';
+                a.click();
+                showToast('↗ Membuka tautan unduhan...');
+            }
+        }
+
+        let audioCtx = null;
+        let synthTimer = null;
+        let isPlayingSynth = false;
+
+        function buildSpiderMusic(container) {
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 18px; margin-bottom: 16px; background: var(--dark-black); color: #FFF;">
+                    <h3 id="music-track-title" style="font-size: 26px; color: var(--yellow-accent); margin-bottom: 10px;">QUEENS PATROL SYNTH</h3>
+                    <audio id="local-audio-player" controls style="width: 100%; margin-bottom: 12px; display: none;"></audio>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <button class="brutal-btn btn-yellow" onclick="playHeroBeat(0)">▶ PLAY SYNTH</button>
+                        <button class="brutal-btn btn-red" onclick="stopHeroBeat()">⏹ STOP</button>
+                    </div>
+                </div>
+                <div class="brutal-box" style="padding: 16px; background: var(--spider-blue); color: #FFF;">
+                    <h4 style="font-weight: 700; margin-bottom: 8px;">📂 PUTAR FILE AUDIO LOKAL:</h4>
+                    <input type="file" accept="audio/*" class="brutal-input" onchange="loadLocalAudio(this)">
+                </div>
+            `;
+        }
+        function playHeroBeat(preset) {
+            stopHeroBeat();
+            const titles = ['QUEENS NIGHT SWING', 'SYMBIOTE BASSLINE', 'DAILY BUGLE RUSH'];
+            const scales = [
+                [220, 261.63, 329.63, 293.66, 392.00, 329.63],
+                [110, 110, 130.81, 146.83, 110, 164.81],
+                [329.63, 392.00, 440.00, 523.25, 493.88, 392.00]
+            ];
+            document.getElementById('music-track-title').innerText = titles[preset];
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            let step = 0;
+            isPlayingSynth = true;
+            synthTimer = setInterval(() => {
+                if (!isPlayingSynth || !audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = preset === 1 ? 'sawtooth' : 'square';
+                osc.frequency.setValueAtTime(scales[preset][step % scales[preset].length], audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.19);
+                step++;
+            }, 250);
+            activeIntervals.push(synthTimer);
+        }
+        function stopHeroBeat() {
+            isPlayingSynth = false;
+            if (synthTimer) clearInterval(synthTimer);
+            const player = document.getElementById('local-audio-player');
+            if (player) player.pause();
+        }
+        function loadLocalAudio(input) {
+            const file = input.files[0];
+            if (!file) return;
+            stopHeroBeat();
+            const player = document.getElementById('local-audio-player');
+            player.src = URL.createObjectURL(file);
+            player.style.display = 'block';
+            player.play();
+            document.getElementById('music-track-title').innerText = file.name.toUpperCase();
+        }
+
+        function buildSpiderNotes(container) {
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 16px; margin-bottom: 16px; background: var(--yellow-accent); color: var(--dark-black);">
+                    <h3 style="font-size: 24px; margin-bottom: 10px;">📝 TAMBAH CATATAN BARU</h3>
+                    <input type="text" id="note-title" class="brutal-input" placeholder="Judul catatan..." style="margin-bottom: 8px;">
+                    <textarea id="note-content" class="brutal-textarea" rows="3" placeholder="Tulis isi catatan..." style="margin-bottom: 10px;"></textarea>
+                    <button class="brutal-btn btn-red" style="width: 100%;" onclick="addSpiderNote()">💾 SIMPAN CATATAN</button>
+                </div>
+                <div id="notes-list-wrap" style="display: flex; flex-direction: column; gap: 12px;"></div>
+            `;
+            renderNotesList();
+        }
+        function addSpiderNote() {
+            const title = document.getElementById('note-title').value.trim();
+            const content = document.getElementById('note-content').value.trim();
+            if (!title && !content) return showToast('⚠️ Isi catatan terlebih dahulu!');
+            appState.notes.unshift({ id: Date.now(), title: title || 'Catatan', content, date: new Date().toLocaleDateString('id-ID') });
+            saveState();
+            document.getElementById('note-title').value = '';
+            document.getElementById('note-content').value = '';
+            renderNotesList();
+            showToast('✅ Catatan tersimpan!');
+        }
+        function deleteSpiderNote(id) {
+            appState.notes = appState.notes.filter(n => n.id !== id);
+            saveState();
+            renderNotesList();
+        }
+        function renderNotesList() {
+            const wrap = document.getElementById('notes-list-wrap');
+            if (!wrap) return;
+            wrap.innerHTML = appState.notes.map(n => `
+                <div class="brutal-box" style="padding: 14px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <strong>${escapeHTML(n.title)}</strong>
+                        <button class="brutal-btn btn-black" style="padding: 4px 8px; font-size: 11px;" onclick="deleteSpiderNote(${n.id})">HAPUS</button>
+                    </div>
+                    <p style="font-size: 13px; white-space: pre-wrap;">${escapeHTML(n.content)}</p>
+                </div>
+            `).join('');
+        }
+
+        let calcExpr = '';
+        function buildSpiderCalculator(container) {
+            calcExpr = '';
+            const keys = ['7','8','9','/','4','5','6','*','1','2','3','-','C','0','=','+'];
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 16px; max-width: 420px; margin: 0 auto; background: var(--dark-black);">
+                    <div id="calc-display" class="mono-font" style="background: #A3E635; color: #101010; border: 4px solid #FFF; padding: 16px; font-size: 28px; font-weight: 700; text-align: right; margin-bottom: 14px; overflow-x: auto;">0</div>
+                    <div class="calc-grid">
+                        ${keys.map(k => `<button class="brutal-btn calc-btn ${k==='C'?'btn-red':k==='='?'btn-yellow':['/','*','-','+'].includes(k)?'btn-blue':'btn-white'}" onclick="pressCalc('${k}')">${k}</button>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        function pressCalc(k) {
+            const disp = document.getElementById('calc-display');
+            if (k === 'C') { calcExpr = ''; disp.innerText = '0'; }
+            else if (k === '=') {
+                try {
+                    const sanitized = calcExpr.replace(/[^0-9+\-*/.()]/g, '');
+                    const res = Function('"use strict";return (' + sanitized + ')')();
+                    calcExpr = String(Number.isFinite(res) ? Number(res.toFixed(6)) : 'Error');
+                    disp.innerText = calcExpr;
+                } catch { disp.innerText = 'ERROR'; calcExpr = ''; }
+            } else { calcExpr += k; disp.innerText = calcExpr; }
+        }
+
+        function buildSpiderQRGen(container) {
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 16px; margin-bottom: 16px;">
+                    <input type="text" id="qr-input-text" class="brutal-input" value="https://spiderhub.vanzz.id" style="margin-bottom: 12px;">
+                    <button class="brutal-btn btn-red" style="width: 100%;" onclick="generateSpiderQR()">GENERATE QR CODE</button>
+                </div>
+                <div class="brutal-box" style="padding: 20px; text-align: center; background: #FFF; color: #101010;">
+                    <div id="qr-output-box" style="display: inline-block; padding: 12px; border: 4px solid #101010;"></div>
+                    <div style="margin-top: 14px;"><button class="brutal-btn btn-yellow" onclick="downloadSpiderQR()">💾 UNDUH QR PNG</button></div>
+                </div>
+            `;
+            setTimeout(generateSpiderQR, 100);
+        }
+        function generateSpiderQR() {
+            const box = document.getElementById('qr-output-box');
+            const text = document.getElementById('qr-input-text').value.trim() || 'SPIDER HUB';
+            box.innerHTML = '';
+            new QRCode(box, { text, width: 200, height: 200, colorDark: "#101010", colorLight: "#FFFFFF" });
+        }
+        function downloadSpiderQR() {
+            const canvas = document.querySelector('#qr-output-box canvas');
+            if (!canvas) return;
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/png');
+            a.download = 'SPIDER_QR.png';
+            a.click();
+        }
+
+        function buildSpiderQRScan(container) {
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 16px; margin-bottom: 14px;">
+                    <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                        <button class="brutal-btn btn-red" style="flex: 1;" onclick="startCameraQR()">📸 KAMERA</button>
+                        <label class="brutal-btn btn-yellow" style="flex: 1; cursor: pointer;">🖼️ GAMBAR <input type="file" accept="image/*" style="display: none;" onchange="scanQRFromFile(this)"></label>
+                    </div>
+                    <video id="qr-video" playsinline style="width: 100%; border: 4px solid #101010; display: none; background: #000;"></video>
+                    <canvas id="qr-canvas" style="display: none;"></canvas>
+                </div>
+                <div class="brutal-box" style="padding: 16px; background: var(--yellow-accent); color: var(--dark-black);">
+                    <div id="qr-scan-result" class="mono-font" style="font-weight: 700; word-break: break-all;">Belum ada kode dipindai.</div>
+                </div>
+            `;
+        }
+        async function startCameraQR() {
+            const video = document.getElementById('qr-video');
+            const canvas = document.getElementById('qr-canvas');
+            const ctx = canvas.getContext('2d');
+            try {
+                activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                video.srcObject = activeStream;
+                video.style.display = 'block';
+                video.play();
+                const loop = setInterval(() => {
+                    if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                        canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+                        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                        const code = jsQR(ctx.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height);
+                        if (code) {
+                            document.getElementById('qr-scan-result').innerText = code.data;
+                            clearInterval(loop);
+                            activeStream.getTracks().forEach(t => t.stop());
+                            video.style.display = 'none';
+                        }
+                    }
+                }, 250);
+                activeIntervals.push(loop);
+            } catch { showToast('⚠️ Gunakan fitur unggah gambar QR.'); }
+        }
+        function scanQRFromFile(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.getElementById('qr-canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = img.width; canvas.height = img.height;
+                ctx.drawImage(img, 0, 0);
+                const code = jsQR(ctx.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height);
+                document.getElementById('qr-scan-result').innerText = code ? code.data : 'QR tidak terdeteksi.';
+            };
+            img.src = URL.createObjectURL(file);
+        }
+
+        function buildSpiderPassword(container) {
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 18px;">
+                    <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+                        <input type="text" id="pw-output" class="brutal-input" readonly style="font-size: 18px; background: #101010; color: #FFD52A;">
+                        <button class="brutal-btn btn-yellow" onclick="copyTextValue('pw-output')">SALIN</button>
+                    </div>
+                    <input type="range" id="pw-len" min="8" max="32" value="16" style="width: 100%; margin-bottom: 14px;" oninput="generateSpiderPass()">
+                    <button class="brutal-btn btn-red" style="width: 100%;" onclick="generateSpiderPass()">⚡ GENERATE BARU</button>
+                </div>
+            `;
+            generateSpiderPass();
+        }
+        function generateSpiderPass() {
+            const len = parseInt(document.getElementById('pw-len').value) || 16;
+            const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
+            const arr = new Uint32Array(len);
+            window.crypto.getRandomValues(arr);
+            let out = '';
+            for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+            document.getElementById('pw-output').value = out;
+        }
+        function copyTextValue(id) {
+            const el = document.getElementById(id);
+            el.select();
+            document.execCommand('copy');
+            showToast('📋 Tersalin!');
+        }
+
+        function buildSpiderTranslator(container) {
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 16px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+                        <select id="tr-from" class="brutal-select"><option value="id">INDONESIA</option><option value="en">ENGLISH</option></select>
+                        <select id="tr-to" class="brutal-select"><option value="en">ENGLISH</option><option value="id">INDONESIA</option></select>
+                    </div>
+                    <textarea id="tr-input" class="brutal-textarea" rows="3" style="margin-bottom: 10px;">Dengan kekuatan besar datang tanggung jawab yang besar.</textarea>
+                    <button class="brutal-btn btn-blue" style="width: 100%; margin-bottom: 12px;" onclick="runSpiderTranslate()">TERJEMAHKAN</button>
+                    <div id="tr-output" style="padding: 12px; background: var(--yellow-accent); color: #101010; border: 3px solid #101010; font-weight: 700;">With great power comes great responsibility.</div>
+                </div>
+            `;
+        }
+        async function runSpiderTranslate() {
+            const text = document.getElementById('tr-input').value.trim();
+            const from = document.getElementById('tr-from').value;
+            const to = document.getElementById('tr-to').value;
+            if (!text) return;
+            try {
+                const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`);
+                const data = await res.json();
+                document.getElementById('tr-output').innerText = data?.responseData?.translatedText || text;
+            } catch {
+                document.getElementById('tr-output').innerText = text;
+            }
+        }
+
+        function buildSpiderWeather(container) {
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 16px; margin-bottom: 14px;">
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="weather-city" class="brutal-input" value="Cirebon">
+                        <button class="brutal-btn btn-red" onclick="fetchSpiderWeather()">CEK</button>
+                    </div>
+                </div>
+                <div class="brutal-box" style="padding: 20px; background: var(--spider-blue); color: #FFF; text-align: center;">
+                    <h2 id="w-city-name" style="font-size: 32px;">CIREBON</h2>
+                    <div id="w-temp" class="comic-font" style="font-size: 54px; color: var(--yellow-accent);">30°C</div>
+                    <p id="w-desc" style="font-weight: 700;">Memuat cuaca...</p>
+                </div>
+            `;
+            fetchSpiderWeather();
+        }
+        async function fetchSpiderWeather() {
+            const city = document.getElementById('weather-city').value.trim() || 'Cirebon';
+            try {
+                const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`);
+                const geoData = await geoRes.json();
+                const { latitude, longitude, name } = geoData.results[0];
+                const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`);
+                const wData = await wRes.json();
+                document.getElementById('w-city-name').innerText = name.toUpperCase();
+                document.getElementById('w-temp').innerText = `${wData.current_weather.temperature}°C`;
+                document.getElementById('w-desc').innerText = `Angin: ${wData.current_weather.windspeed} km/j`;
+            } catch {
+                document.getElementById('w-desc').innerText = 'Data cuaca real-time tidak tersedia.';
+            }
+        }
+
+        let swElapsed = 0, swInterval = null;
+        function buildSpiderClock(container) {
+            swElapsed = 0;
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 20px; text-align: center; background: var(--dark-black); color: var(--yellow-accent); margin-bottom: 16px;">
+                    <div id="live-tool-clock" class="mono-font" style="font-size: 40px; font-weight: 700;">00:00:00</div>
+                </div>
+                <div class="brutal-box" style="padding: 20px; text-align: center;">
+                    <div id="sw-display" class="mono-font" style="font-size: 36px; font-weight: 700; background: var(--yellow-accent); color: #101010; border: 3px solid #101010; padding: 12px; margin-bottom: 12px;">00:00.0</div>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+                        <button class="brutal-btn btn-red" onclick="startSW()">▶ START</button>
+                        <button class="brutal-btn btn-blue" onclick="pauseSW()">⏸ PAUSE</button>
+                        <button class="brutal-btn btn-white" onclick="resetSW()">↺ RESET</button>
+                    </div>
+                </div>
+            `;
+        }
+        function startSW() {
+            if (swInterval) return;
+            const start = Date.now() - swElapsed;
+            swInterval = setInterval(() => {
+                swElapsed = Date.now() - start;
+                const m = String(Math.floor(swElapsed / 60000)).padStart(2, '0');
+                const s = String(Math.floor((swElapsed % 60000) / 1000)).padStart(2, '0');
+                const t = Math.floor((swElapsed % 1000) / 100);
+                const el = document.getElementById('sw-display');
+                if (el) el.innerText = `${m}:${s}.${t}`;
+            }, 100);
+            activeIntervals.push(swInterval);
+        }
+        function pauseSW() { clearInterval(swInterval); swInterval = null; }
+        function resetSW() { pauseSW(); swElapsed = 0; document.getElementById('sw-display').innerText = '00:00.0'; }
+
+        let calDate = new Date(), selectedDateStr = new Date().toISOString().split('T')[0];
+        function buildSpiderCalendar(container) {
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 16px; margin-bottom: 14px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <button class="brutal-btn btn-white" onclick="changeCalMonth(-1)">◀</button>
+                        <h3 id="cal-month-label" style="font-size: 24px;"></h3>
+                        <button class="brutal-btn btn-white" onclick="changeCalMonth(1)">▶</button>
+                    </div>
+                    <div id="cal-days-grid" class="calendar-grid"></div>
+                </div>
+                <div class="brutal-box" style="padding: 16px; background: var(--yellow-accent); color: #101010;">
+                    <div style="font-weight: 700; font-size: 12px; margin-bottom: 6px;">AGENDA: <span id="cal-sel-label">${selectedDateStr}</span></div>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="cal-event-input" class="brutal-input">
+                        <button class="brutal-btn btn-red" onclick="saveCalEvent()">SIMPAN</button>
+                    </div>
+                </div>
+            `;
+            renderCalendarDays();
+        }
+        function changeCalMonth(d) { calDate.setMonth(calDate.getMonth() + d); renderCalendarDays(); }
+        function renderCalendarDays() {
+            const y = calDate.getFullYear(), m = calDate.getMonth();
+            document.getElementById('cal-month-label').innerText = calDate.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }).toUpperCase();
+            const first = new Date(y, m, 1).getDay(), total = new Date(y, m + 1, 0).getDate();
+            const today = new Date().toISOString().split('T')[0];
+            let html = '';
+            for (let i = 0; i < first; i++) html += `<div></div>`;
+            for (let d = 1; d <= total; d++) {
+                const ds = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                html += `<div class="cal-day ${ds===today?'today':''} ${appState.events[ds]?'has-event':''}" onclick="selectCalDay('${ds}')">${d}</div>`;
+            }
+            document.getElementById('cal-days-grid').innerHTML = html;
+            document.getElementById('cal-event-input').value = appState.events[selectedDateStr] || '';
+        }
+        function selectCalDay(ds) {
+            selectedDateStr = ds;
+            document.getElementById('cal-sel-label').innerText = ds;
+            document.getElementById('cal-event-input').value = appState.events[ds] || '';
+        }
+        function saveCalEvent() {
+            const v = document.getElementById('cal-event-input').value.trim();
+            if (v) appState.events[selectedDateStr] = v; else delete appState.events[selectedDateStr];
+            saveState(); renderCalendarDays(); showToast('📅 Agenda disimpan!');
+        }
+
+        function buildSpiderTodo(container) {
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 16px; margin-bottom: 14px;">
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="todo-input" class="brutal-input" placeholder="Tugas baru...">
+                        <button class="brutal-btn btn-red" onclick="addSpiderTodo()">TAMBAH</button>
+                    </div>
+                </div>
+                <div id="todo-list-box" style="display: flex; flex-direction: column; gap: 8px;"></div>
+            `;
+            renderTodos();
+        }
+        function addSpiderTodo() {
+            const inp = document.getElementById('todo-input');
+            if (!inp.value.trim()) return;
+            appState.todos.unshift({ id: Date.now(), text: inp.value.trim(), done: false });
+            inp.value = ''; saveState(); renderTodos();
+        }
+        function toggleTodoItem(id) {
+            const t = appState.todos.find(x => x.id === id);
+            if (t) t.done = !t.done;
+            saveState(); renderTodos();
+        }
+        function removeTodoItem(id) {
+            appState.todos = appState.todos.filter(x => x.id !== id);
+            saveState(); renderTodos();
+        }
+        function renderTodos() {
+            document.getElementById('todo-list-box').innerHTML = appState.todos.map(t => `
+                <div class="brutal-box" style="padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+                    <label style="display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: ${t.done?'line-through':'none'};">
+                        <input type="checkbox" ${t.done?'checked':''} onchange="toggleTodoItem(${t.id})" style="width: 20px; height: 20px;">
+                        <span>${escapeHTML(t.text)}</span>
+                    </label>
+                    <button class="brutal-btn btn-black" style="padding: 4px 8px; font-size: 11px;" onclick="removeTodoItem(${t.id})">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function buildSpiderTextEditor(container) {
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 16px;">
+                    <textarea id="spider-doc-area" class="brutal-textarea" rows="12" placeholder="Ketik teks di sini..."></textarea>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
+                        <button class="brutal-btn btn-yellow" onclick="copyTextValue('spider-doc-area')">📋 SALIN</button>
+                        <button class="brutal-btn btn-red" onclick="downloadTxtDoc()">💾 EKSPOR .TXT</button>
+                    </div>
+                </div>
+            `;
+        }
+        function downloadTxtDoc() {
+            const blob = new Blob([document.getElementById('spider-doc-area').value], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'SPIDER_DOC.txt';
+            a.click();
+        }
+
+        function buildSpiderColorPicker(container) {
+            container.innerHTML = `
+                <div class="brutal-box" style="padding: 18px;">
+                    <input type="color" id="native-color-picker" value="#E62429" style="width: 100%; height: 80px; border: 4px solid #101010; margin-bottom: 14px;" oninput="updateColorInfo(this.value)">
+                    <input ty
